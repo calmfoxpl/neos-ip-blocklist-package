@@ -1,0 +1,486 @@
+/*
+ * The blocklist module: the facts, the form that adds a line, the tabs and their tables.
+ *
+ * Everything sits under ".neos .cfip-module": Neos' Lite.css styles bare tables, buttons and
+ * inputs inside the backend with selectors of that weight, and ours have to win without
+ * !important. Colours are Neos' own: #00adee for the accent, #00a338 / #ff8700 / #ff460d
+ * for good, pending and bad.
+ */
+
+.neos .cfip-module {
+    max-width: 64rem;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.neos .cfip-module .cfip-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    vertical-align: -3px;
+}
+
+/* panels */
+
+.neos .cfip-panel {
+    margin: 0 0 1.5rem;
+    padding: 1.5rem;
+    background: #2b2b2b;
+    border: 1px solid #3f3f3f;
+    border-radius: 6px;
+}
+
+.neos .cfip-panel-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 0 1.25rem;
+}
+
+.neos .cfip-panel-header--split {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.neos .cfip-panel-title {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+}
+
+.neos .cfip-panel-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.neos .cfip-panel-header h2 {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+}
+
+.neos .cfip-panel-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #3f3f3f;
+    color: #fff;
+}
+
+.neos .cfip-panel-icon .cfip-icon {
+    width: 18px;
+    height: 18px;
+    vertical-align: 0;
+}
+
+.neos .cfip-panel-icon--accent {
+    background: #00adee;
+}
+
+.neos .cfip-panel-text {
+    margin: -.5rem 0 1rem;
+    color: #adadad;
+    max-width: 48rem;
+}
+
+.neos .cfip-count {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: 0 .45rem;
+    border-radius: 999px;
+    background: #3f3f3f;
+    color: #adadad;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.neos .cfip-badge {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: 0 .45rem;
+    border-radius: 999px;
+    background: #00adee;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.neos .cfip-muted {
+    color: #8a8a8a;
+}
+
+.neos .cfip-empty {
+    margin: 0;
+    padding: 2rem 1rem;
+    border: 1px dashed #3f3f3f;
+    border-radius: 6px;
+    color: #8a8a8a;
+    text-align: center;
+}
+
+/* facts: label above value, several side by side */
+
+.neos .cfip-module dl.cfip-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.neos .cfip-fact {
+    padding: .9rem 1rem;
+    background: #222;
+    border: 1px solid #3f3f3f;
+    border-radius: 6px;
+}
+
+.neos .cfip-module .cfip-fact dt {
+    margin: 0 0 .25rem;
+    color: #8a8a8a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.neos .cfip-module .cfip-fact dd {
+    margin: 0;
+    color: #fff;
+}
+
+.neos .cfip-module .cfip-fact dd .cfip-muted {
+    display: block;
+    margin-top: .25rem;
+    font-size: 12px;
+}
+
+/* tabs and the filter */
+
+.neos .cfip-tabs {
+    display: flex;
+    gap: .25rem;
+    margin: 0 0 1rem;
+    border-bottom: 1px solid #3f3f3f;
+}
+
+.neos .cfip-tab {
+    padding: .5rem 1rem;
+    border-bottom: 2px solid transparent;
+    color: #adadad;
+    text-decoration: none;
+}
+
+.neos .cfip-tab:hover {
+    color: #fff;
+}
+
+.neos .cfip-tab--active {
+    border-bottom-color: #00adee;
+    color: #fff;
+    font-weight: 600;
+}
+
+.neos .cfip-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+    margin: 0 0 1rem;
+}
+
+.neos .cfip-module label.cfip-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    margin: 0;
+    min-width: 10rem;
+}
+
+.neos .cfip-filter-field--grow {
+    flex: 1 1 16rem;
+}
+
+.neos .cfip-module label.cfip-filter-field span {
+    color: #8a8a8a;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.neos .cfip-module .cfip-filter input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: .45rem .7rem;
+    background: #141414;
+    border: 1px solid #3f3f3f;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+    height: auto;
+}
+
+.neos .cfip-module .cfip-filter input:focus {
+    border-color: #00adee;
+    outline: none;
+}
+
+/* tables */
+
+.neos .cfip-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #3f3f3f;
+    border-radius: 6px;
+}
+
+.neos .cfip-module table.cfip-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.neos .cfip-module table.cfip-table th {
+    padding: .6rem 1rem;
+    background: #222;
+    border-bottom: 1px solid #3f3f3f;
+    color: #adadad;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.neos .cfip-module table.cfip-table td {
+    padding: .75rem 1rem;
+    background: transparent;
+    border-bottom: 1px solid #333;
+    vertical-align: middle;
+}
+
+.neos .cfip-module table.cfip-table tbody tr:last-child td,
+.neos .cfip-module table.cfip-table tbody tr:last-child th {
+    border-bottom: 0;
+}
+
+.neos .cfip-module table.cfip-table tbody tr:hover td {
+    background: rgba(255, 255, 255, .025);
+}
+
+.neos .cfip-module table.cfip-table .cfip-num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.neos .cfip-module table.cfip-table .cfip-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.neos .cfip-module table.cfip-table a {
+    color: #fff;
+}
+
+/* pills */
+
+.neos .cfip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .15rem .6rem .15rem .5rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.neos .cfip-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.neos .cfip-pill--ok {
+    background: rgba(0, 163, 56, .16);
+    color: #3ecf6e;
+}
+
+.neos .cfip-pill--bad {
+    background: rgba(255, 70, 13, .16);
+    color: #ff7a52;
+}
+
+/* buttons */
+
+.neos .cfip-inline {
+    display: inline-block;
+    margin: 0;
+}
+
+.neos .cfip-module .cfip-button,
+.neos .cfip-module button.cfip-button,
+.neos .cfip-module a.cfip-button {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    padding: .4rem .9rem;
+    background: transparent;
+    border: 1px solid #5b5b5b;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: none;
+    text-shadow: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+}
+
+.neos .cfip-module .cfip-button:hover,
+.neos .cfip-module .cfip-button:focus-visible {
+    background: #3f3f3f;
+    border-color: #8a8a8a;
+    outline: none;
+}
+
+.neos .cfip-module .cfip-button--primary,
+.neos .cfip-module button.cfip-button--primary,
+.neos .cfip-module a.cfip-button--primary {
+    background: #00adee;
+    border-color: #00adee;
+}
+
+.neos .cfip-module button.cfip-button--primary:hover,
+.neos .cfip-module button.cfip-button--primary:focus-visible,
+.neos .cfip-module a.cfip-button--primary:hover,
+.neos .cfip-module a.cfip-button--primary:focus-visible {
+    background: #0093ca;
+    border-color: #0093ca;
+}
+
+.neos .cfip-module .cfip-button--danger,
+.neos .cfip-module button.cfip-button--danger,
+.neos .cfip-module a.cfip-button--danger {
+    border-color: rgba(255, 70, 13, .6);
+    color: #ff7a52;
+}
+
+.neos .cfip-module button.cfip-button--danger:hover,
+.neos .cfip-module button.cfip-button--danger:focus-visible,
+.neos .cfip-module a.cfip-button--danger:hover,
+.neos .cfip-module a.cfip-button--danger:focus-visible {
+    background: #ff460d;
+    border-color: #ff460d;
+    color: #fff;
+}
+
+.neos .cfip-module button.cfip-action {
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    padding: .3rem .8rem;
+    background: transparent;
+    border: 1px solid #5b5b5b;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: none;
+    text-shadow: none;
+    cursor: pointer;
+}
+
+.neos .cfip-module button.cfip-action:hover,
+.neos .cfip-module button.cfip-action:focus-visible {
+    background: #3f3f3f;
+    border-color: #8a8a8a;
+    outline: none;
+}
+
+/* the form that adds a line: the filter's fields, plus a select */
+
+.neos .cfip-module .cfip-filter select {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: .45rem .7rem;
+    background: #141414;
+    border: 1px solid #3f3f3f;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+    height: auto;
+}
+
+.neos .cfip-module .cfip-filter select:focus {
+    border-color: #00adee;
+    outline: none;
+}
+
+.neos .cfip-filter--tight {
+    margin: 1.25rem 0 0;
+}
+
+/* a warning inside a panel */
+
+.neos .cfip-warning {
+    margin: 1rem 0 0;
+    padding: .75rem 1rem;
+    border: 1px solid #ff8700;
+    border-radius: 6px;
+    color: #ffd9a8;
+    max-width: 48rem;
+}
+
+.neos .cfip-module .cfip-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+}
+
+.neos .cfip-module table.cfip-table .cfip-actions form {
+    display: inline-block;
+    margin: 0 0 0 .25rem;
+}
+
+.neos .cfip-pill--auto {
+    background: rgba(255, 135, 0, .16);
+    color: #ffb45e;
+}
+
+.neos .cfip-pill--manual {
+    background: rgba(0, 173, 238, .16);
+    color: #7fd6f7;
+}
+
+.neos .cfip-panel-text--flat {
+    margin: 0 0 1rem;
+}

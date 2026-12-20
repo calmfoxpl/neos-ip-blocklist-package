@@ -1,0 +1,10 @@
+#
+# The list as the request path reads it. Every request to the site asks whether
+# its address is blocked; this cache is what keeps that from being a database
+# query each time. It is rebuilt after every change to the list and, on its own,
+# once a minute (see Classes/Service/Rules.php), so that several web servers
+# with a cache each converge without being told.
+#
+Calmfox_IpBlocklist_Rules:
+  frontend: Neos\Cache\Frontend\VariableFrontend
+  backend: Neos\Cache\Backend\SimpleFileBackend

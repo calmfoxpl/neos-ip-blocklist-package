@@ -1,0 +1,31 @@
+#
+# Neos denies every controller action that no privilege grants
+# (Neos.Neos:AllControllerActions), so each of ours is named here.
+#
+# Two levels: seeing the list and the failed sign-ins, and changing the list.
+# Both are for administrators only. Whoever may change the list can let an
+# attacker back in or lock colleagues out, and the list of failed sign-ins shows
+# IP addresses and the user names that were tried.
+#
+privilegeTargets:
+
+  'Neos\Flow\Security\Authorization\Privilege\Method\MethodPrivilege':
+
+    'Calmfox.IpBlocklist:View':
+      label: 'See blocked and allowed IP addresses and failed sign-ins'
+      matcher: 'method(Calmfox\IpBlocklist\Controller\Module\BlocklistController->(index)Action())'
+
+    'Calmfox.IpBlocklist:Manage':
+      label: 'Block, allow and unblock IP addresses'
+      matcher: 'method(Calmfox\IpBlocklist\Controller\Module\BlocklistController->(add|remove|forget)Action())'
+
+roles:
+
+  'Neos.Neos:Administrator':
+    privileges:
+      -
+        privilegeTarget: 'Calmfox.IpBlocklist:View'
+        permission: GRANT
+      -
+        privilegeTarget: 'Calmfox.IpBlocklist:Manage'
+        permission: GRANT

@@ -1,0 +1,15 @@
+#
+# The backend module renders inside Neos' module frame, whose layout
+# (BackendSubModule) lives in Neos.Neos. Without these paths Fluid looks for it
+# only in this package and the module answers with HTTP 500.
+#
+-
+  requestFilter: 'isPackage("Calmfox.IpBlocklist") && isController("Module\Blocklist")'
+  options:
+    templateRootPaths:
+      - 'resource://Calmfox.IpBlocklist/Private/Templates'
+    layoutRootPaths:
+      - 'resource://Neos.Neos/Private/Layouts'
+    partialRootPaths:
+      - 'resource://Calmfox.IpBlocklist/Private/Partials'
+      - 'resource://Neos.Neos/Private/Partials'

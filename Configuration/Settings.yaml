@@ -1,0 +1,101 @@
+Calmfox:
+  IpBlocklist:
+    # The switch for everything this package refuses. With false no request is
+    # blocked and no sign-in is counted; the list and the backend module stay.
+    # The way back in for somebody who locked the whole office out and cannot
+    # reach the command line either.
+    enabled: true
+
+    automatic:
+      # Whether failed sign-ins block an address on their own. With false the
+      # failures are still listed in the backend, and blocking is by hand.
+      enabled: true
+      # This many failed sign-ins from one address ...
+      maximumAttempts: 5
+      # ... within this many minutes block it.
+      windowMinutes: 15
+      # How long the block lasts, in minutes: the first one, the second one for
+      # an address that comes back and does it again, and so on. The last number
+      # is used for every block after that. 0 is a block that never ends.
+      # The default is an hour, a day, a week.
+      banMinutes: [60, 1440, 10080]
+      # For how many days an earlier block is remembered when the next one is
+      # measured. Expired blocks are kept that long, then deleted.
+      memoryDays: 30
+      # What an automatic block covers.
+      #   login: the backend and every attempt to sign in; the public pages
+      #          stay open. One address is often a whole office, school or
+      #          mobile network, and one person guessing passwords is no reason
+      #          to hide the site from the rest.
+      #   site:  everything.
+      scope: login
+      # An IPv6 customer does not get one address but a whole network, usually
+      # a /64, and can pick a new address from it for every guess. Failures are
+      # counted, and the block is set, for the network of this many bits.
+      ipv6Prefix: 64
+      # Never block loopback and private addresses (10.x, 172.16-31.x,
+      # 192.168.x, fc00::/7 ...) automatically. A site that sees its visitors
+      # under one of those almost always sits behind a proxy or load balancer
+      # that Flow has not been told about (Neos.Flow.http.trustedProxies), and
+      # then every visitor has the same address: blocking it blocks everybody.
+      skipInternal: true
+      # The authentication providers whose failures count. Empty: all of them,
+      # the Neos backend and any frontend sign-in alike.
+      # providers:
+      #   - 'Neos.Neos:Backend'
+      providers: []
+
+    # Path prefixes below the base URI that a block of scope "login" refuses.
+    # The Neos backend and its sign-in page live under /neos. The sign-in
+    # itself is refused wherever its form is, so a frontend login needs no
+    # entry here.
+    protectedPaths:
+      - neos
+
+    attempts:
+      # For how many days a failed sign-in stays in the list in the backend.
+      # It holds an IP address and the user name that was tried, so it is not
+      # kept forever. Never shorter than the window above.
+      keepDays: 30
+
+Neos:
+  Flow:
+    object:
+      # The core is plain PHP with value objects that create themselves
+      # (new self). Left to Flow, each class would be renamed and proxied, and
+      # the unit tests would not be testing what runs. Flow only knows a list of
+      # classes to include, hence "everything that is not the core".
+      includeClasses:
+        'Calmfox.IpBlocklist':
+          - '^(?!Calmfox\\IpBlocklist\\Core\\)'
+
+    http:
+      middlewares:
+        # As early as the address of the visitor is known: Flow's trustedProxies
+        # middleware is what works that out behind a proxy. A blocked request is
+        # answered here, before a session is started, a route is looked up or a
+        # page is rendered, which is also what keeps a flood of them cheap.
+        'calmfoxIpBlocklist':
+          position: 'after trustedProxies'
+          middleware: 'Calmfox\IpBlocklist\Http\BlockMiddleware'
+
+  Neos:
+    modules:
+      administration:
+        submodules:
+          ipBlocklist:
+            label: 'Calmfox.IpBlocklist:Modules:blocklist.label'
+            controller: 'Calmfox\IpBlocklist\Controller\Module\BlocklistController'
+            description: 'Calmfox.IpBlocklist:Modules:blocklist.description'
+            icon: 'fas fa-ban'
+            mainStylesheet: 'Lite'
+            privilegeTarget: 'Calmfox.IpBlocklist:View'
+    userInterface:
+      translation:
+        # The menus of the content editor are drawn in the browser, from the
+        # translations Neos sends it (xliff.json). Only sources listed here are
+        # sent, so without this entry the menu shows the raw label ids. Only
+        # the small Modules source, not every text of the package.
+        autoInclude:
+          'Calmfox.IpBlocklist':
+            - Modules

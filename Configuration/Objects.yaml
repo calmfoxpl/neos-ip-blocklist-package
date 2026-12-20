@@ -1,0 +1,9 @@
+Calmfox\IpBlocklist\Service\Rules:
+  properties:
+    cache:
+      object:
+        factoryObjectName: Neos\Flow\Cache\CacheManager
+        factoryMethodName: getCache
+        arguments:
+          1:
+            value: Calmfox_IpBlocklist_Rules

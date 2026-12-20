@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file original="" product-name="Calmfox.IpBlocklist" source-language="en" target-language="pl" datatype="plaintext">
+		<body>
+			<trans-unit id="index.title" xml:space="preserve">
+				<source>IP blocklist</source>
+				<target>Blokada adresów IP</target>
+			</trans-unit>
+			<trans-unit id="index.lead" xml:space="preserve">
+				<source>Addresses and networks that are refused, and the ones that are always let through. An address is blocked by hand here, or by the site itself after too many failed sign-ins. A block set by the site ends on its own.</source>
+				<target>Adresy i sieci, którym strona odmawia dostępu, oraz te, które zawsze przepuszcza. Adres blokuje się tutaj ręcznie albo strona robi to sama po zbyt wielu nieudanych logowaniach. Blokada nałożona przez stronę kończy się sama.</target>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic" xml:space="preserve">
+				<source>Automatic blocking</source>
+				<target>Blokowanie automatyczne</target>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic.on" xml:space="preserve">
+				<source>{0} failed sign-ins within {1} min block an address.</source>
+				<target>Blokada po {0} nieudanych logowaniach w ciągu {1} min.</target>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic.steps" xml:space="preserve">
+				<source>Length of the block, longer each time: {0}.</source>
+				<target>Czas blokady, za każdym razem dłuższy: {0}.</target>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic.off" xml:space="preserve">
+				<source>Off. Failed sign-ins are listed, and blocking is by hand.</source>
+				<target>Wyłączone. Nieudane logowania są widoczne na liście, a blokuje się ręcznie.</target>
+			</trans-unit>
+			<trans-unit id="index.fact.scope" xml:space="preserve">
+				<source>An automatic block covers</source>
+				<target>Blokada automatyczna obejmuje</target>
+			</trans-unit>
+			<trans-unit id="index.fact.own" xml:space="preserve">
+				<source>Your address, as the site sees it</source>
+				<target>Twój adres widziany przez stronę</target>
+			</trans-unit>
+			<trans-unit id="index.fact.own.unknown" xml:space="preserve">
+				<source>Unknown</source>
+				<target>Nieznany</target>
+			</trans-unit>
+			<trans-unit id="index.fact.own.hint" xml:space="preserve">
+				<source>Compare it with your real public address. If they differ, the site does not tell its visitors apart.</source>
+				<target>Porównaj go ze swoim prawdziwym adresem publicznym. Jeśli się różnią, strona nie odróżnia odwiedzających od siebie.</target>
+			</trans-unit>
+			<trans-unit id="index.disabled" xml:space="preserve">
+				<source>The blocklist is switched off in the settings (Calmfox.IpBlocklist.enabled). Nothing is blocked and no sign-in is counted until it is switched back on.</source>
+				<target>Blokada jest wyłączona w ustawieniach (Calmfox.IpBlocklist.enabled). Dopóki pozostaje wyłączona, nic nie jest blokowane i żadne logowanie nie jest liczone.</target>
+			</trans-unit>
+			<trans-unit id="index.internal" xml:space="preserve">
+				<source>The site sees you under {0}, which is a private address. There is most likely a proxy or a load balancer in front of the site that Flow has not been told about (Neos.Flow.http.trustedProxies), so every visitor arrives from the same address.</source>
+				<target>Strona widzi Cię pod adresem {0}, a to adres prywatny. Najpewniej przed stroną stoi proxy albo load balancer, o którym Flow nie wie (Neos.Flow.http.trustedProxies), więc każdy odwiedzający przychodzi z tego samego adresu.</target>
+			</trans-unit>
+			<trans-unit id="index.internal.skipped" xml:space="preserve">
+				<source>Private addresses are not blocked automatically, so nobody is locked out by this, but nobody is stopped either.</source>
+				<target>Adresy prywatne nie są blokowane automatycznie, więc nikt przez to nie straci dostępu, ale też nikt nie zostanie zatrzymany.</target>
+			</trans-unit>
+			<trans-unit id="add.title" xml:space="preserve">
+				<source>Add an address</source>
+				<target>Dodaj adres</target>
+			</trans-unit>
+			<trans-unit id="add.lead" xml:space="preserve">
+				<source>One address, or a network in CIDR notation. An allowed address is never blocked: not by the site after failed sign-ins and not by a wider block added later. Your office address is a good candidate.</source>
+				<target>Jeden adres albo sieć w zapisie CIDR. Adres dozwolony nigdy nie zostanie zablokowany: ani przez stronę po nieudanych logowaniach, ani przez szerszą blokadę dodaną później. Adres Twojego biura to dobry kandydat.</target>
+			</trans-unit>
+			<trans-unit id="add.address" xml:space="preserve">
+				<source>Address or network</source>
+				<target>Adres lub sieć</target>
+			</trans-unit>
+			<trans-unit id="add.kind" xml:space="preserve">
+				<source>What to do</source>
+				<target>Co zrobić</target>
+			</trans-unit>
+			<trans-unit id="add.scope" xml:space="preserve">
+				<source>A block covers</source>
+				<target>Blokada obejmuje</target>
+			</trans-unit>
+			<trans-unit id="add.duration" xml:space="preserve">
+				<source>For how long</source>
+				<target>Na jak długo</target>
+			</trans-unit>
+			<trans-unit id="add.note" xml:space="preserve">
+				<source>Note</source>
+				<target>Notatka</target>
+			</trans-unit>
+			<trans-unit id="add.submit" xml:space="preserve">
+				<source>Add</source>
+				<target>Dodaj</target>
+			</trans-unit>
+			<trans-unit id="kind.block" xml:space="preserve">
+				<source>Block</source>
+				<target>Zablokuj</target>
+			</trans-unit>
+			<trans-unit id="kind.allow" xml:space="preserve">
+				<source>Always allow</source>
+				<target>Zawsze przepuszczaj</target>
+			</trans-unit>
+			<trans-unit id="scope.site" xml:space="preserve">
+				<source>The whole site</source>
+				<target>Całą stronę</target>
+			</trans-unit>
+			<trans-unit id="scope.login" xml:space="preserve">
+				<source>Signing in and the backend only</source>
+				<target>Tylko logowanie i panel</target>
+			</trans-unit>
+			<trans-unit id="scope.short.site" xml:space="preserve">
+				<source>Whole site</source>
+				<target>Cała strona</target>
+			</trans-unit>
+			<trans-unit id="scope.short.login" xml:space="preserve">
+				<source>Sign-in and backend</source>
+				<target>Logowanie i panel</target>
+			</trans-unit>
+			<trans-unit id="duration.forever" xml:space="preserve">
+				<source>No end date</source>
+				<target>Bezterminowo</target>
+			</trans-unit>
+			<trans-unit id="duration.days" xml:space="preserve">
+				<source>{0} days</source>
+				<target>{0} dni</target>
+			</trans-unit>
+			<trans-unit id="duration.hours" xml:space="preserve">
+				<source>{0} h</source>
+				<target>{0} godz.</target>
+			</trans-unit>
+			<trans-unit id="duration.minutes" xml:space="preserve">
+				<source>{0} min</source>
+				<target>{0} min</target>
+			</trans-unit>
+			<trans-unit id="list.title" xml:space="preserve">
+				<source>The list</source>
+				<target>Lista</target>
+			</trans-unit>
+			<trans-unit id="view.blocked" xml:space="preserve">
+				<source>Blocked</source>
+				<target>Zablokowane</target>
+			</trans-unit>
+			<trans-unit id="view.allowed" xml:space="preserve">
+				<source>Allowed</source>
+				<target>Dozwolone</target>
+			</trans-unit>
+			<trans-unit id="view.attempts" xml:space="preserve">
+				<source>Failed sign-ins</source>
+				<target>Nieudane logowania</target>
+			</trans-unit>
+			<trans-unit id="view.history" xml:space="preserve">
+				<source>Ended</source>
+				<target>Zakończone</target>
+			</trans-unit>
+			<trans-unit id="empty.blocked" xml:space="preserve">
+				<source>No address is blocked at the moment.</source>
+				<target>Żaden adres nie jest teraz zablokowany.</target>
+			</trans-unit>
+			<trans-unit id="empty.allowed" xml:space="preserve">
+				<source>No address is on the allowed list.</source>
+				<target>Na liście dozwolonych nie ma żadnego adresu.</target>
+			</trans-unit>
+			<trans-unit id="empty.attempts" xml:space="preserve">
+				<source>No failed sign-ins on record.</source>
+				<target>Brak zapisanych nieudanych logowań.</target>
+			</trans-unit>
+			<trans-unit id="empty.history" xml:space="preserve">
+				<source>No block has ended recently.</source>
+				<target>Żadna blokada nie zakończyła się ostatnio.</target>
+			</trans-unit>
+			<trans-unit id="allowed.lead" xml:space="preserve">
+				<source>These addresses are always let through, whatever else the list says.</source>
+				<target>Te adresy są zawsze przepuszczane, niezależnie od reszty listy.</target>
+			</trans-unit>
+			<trans-unit id="history.lead" xml:space="preserve">
+				<source>Blocks that have ended. They are kept for {0} days, because an address that is blocked again within that time is blocked for longer.</source>
+				<target>Blokady, które się zakończyły. Są przechowywane przez {0} dni, bo adres zablokowany ponownie w tym czasie dostaje dłuższą blokadę.</target>
+			</trans-unit>
+			<trans-unit id="attempts.lead" xml:space="preserve">
+				<source>Where wrong passwords come from, the most recent first. The user name that was tried is kept, the password never. Entries are deleted after {0} days.</source>
+				<target>Skąd przychodzą błędne hasła, od najnowszych. Zapisywana jest próbowana nazwa użytkownika, hasło nigdy. Wpisy są usuwane po {0} dniach.</target>
+			</trans-unit>
+			<trans-unit id="attempts.column.address" xml:space="preserve">
+				<source>Address</source>
+				<target>Adres</target>
+			</trans-unit>
+			<trans-unit id="attempts.column.recent" xml:space="preserve">
+				<source>Last {0} min</source>
+				<target>Ostatnie {0} min</target>
+			</trans-unit>
+			<trans-unit id="attempts.column.total" xml:space="preserve">
+				<source>In all</source>
+				<target>Łącznie</target>
+			</trans-unit>
+			<trans-unit id="attempts.column.usernames" xml:space="preserve">
+				<source>User names tried</source>
+				<target>Próbowane nazwy użytkownika</target>
+			</trans-unit>
+			<trans-unit id="attempts.column.latest" xml:space="preserve">
+				<source>Latest</source>
+				<target>Ostatnia próba</target>
+			</trans-unit>
+			<trans-unit id="attempts.column.state" xml:space="preserve">
+				<source>Now</source>
+				<target>Teraz</target>
+			</trans-unit>
+			<trans-unit id="attempts.block" xml:space="preserve">
+				<source>Block for 24 h</source>
+				<target>Zablokuj na 24 godz.</target>
+			</trans-unit>
+			<trans-unit id="attempts.forget" xml:space="preserve">
+				<source>Forget</source>
+				<target>Zapomnij</target>
+			</trans-unit>
+			<trans-unit id="attempts.forget.hint" xml:space="preserve">
+				<source>Deletes the failed sign-ins counted against this address, so that it starts from nothing.</source>
+				<target>Usuwa nieudane logowania policzone temu adresowi, żeby zaczynał od zera.</target>
+			</trans-unit>
+			<trans-unit id="state.blocked" xml:space="preserve">
+				<source>Blocked</source>
+				<target>Zablokowany</target>
+			</trans-unit>
+			<trans-unit id="state.allowed" xml:space="preserve">
+				<source>Allowed</source>
+				<target>Dozwolony</target>
+			</trans-unit>
+			<trans-unit id="state.none" xml:space="preserve">
+				<source>Not blocked</source>
+				<target>Niezablokowany</target>
+			</trans-unit>
+			<trans-unit id="entry.column.address" xml:space="preserve">
+				<source>Address or network</source>
+				<target>Adres lub sieć</target>
+			</trans-unit>
+			<trans-unit id="entry.column.source" xml:space="preserve">
+				<source>Added</source>
+				<target>Dodano</target>
+			</trans-unit>
+			<trans-unit id="entry.column.scope" xml:space="preserve">
+				<source>Covers</source>
+				<target>Obejmuje</target>
+			</trans-unit>
+			<trans-unit id="entry.column.note" xml:space="preserve">
+				<source>Note</source>
+				<target>Notatka</target>
+			</trans-unit>
+			<trans-unit id="entry.column.since" xml:space="preserve">
+				<source>Since</source>
+				<target>Od</target>
+			</trans-unit>
+			<trans-unit id="entry.column.until" xml:space="preserve">
+				<source>Until</source>
+				<target>Do</target>
+			</trans-unit>
+			<trans-unit id="source.automatic" xml:space="preserve">
+				<source>Automatically</source>
+				<target>Automatycznie</target>
+			</trans-unit>
+			<trans-unit id="source.manual" xml:space="preserve">
+				<source>By hand</source>
+				<target>Ręcznie</target>
+			</trans-unit>
+			<trans-unit id="entry.permanent" xml:space="preserve">
+				<source>No end date</source>
+				<target>Bezterminowo</target>
+			</trans-unit>
+			<trans-unit id="entry.unblock" xml:space="preserve">
+				<source>Unblock</source>
+				<target>Odblokuj</target>
+			</trans-unit>
+			<trans-unit id="entry.remove" xml:space="preserve">
+				<source>Remove</source>
+				<target>Usuń</target>
+			</trans-unit>
+			<trans-unit id="entry.remove.confirm.block" xml:space="preserve">
+				<source>Take this line off the list? An address that is still blocked will be let through again, and its failed sign-ins are forgotten.</source>
+				<target>Usunąć ten wpis z listy? Adres, który jest jeszcze zablokowany, znów będzie przepuszczany, a jego nieudane logowania zostaną zapomniane.</target>
+			</trans-unit>
+			<trans-unit id="entry.remove.confirm.allow" xml:space="preserve">
+				<source>Take this address off the allowed list? It can be blocked again like any other.</source>
+				<target>Usunąć ten adres z listy dozwolonych? Będzie można go znów zablokować jak każdy inny.</target>
+			</trans-unit>
+			<trans-unit id="entry.note.automatic" xml:space="preserve">
+				<source>Failed sign-ins: {0}</source>
+				<target>Nieudane logowania: {0}</target>
+			</trans-unit>
+			<trans-unit id="problem.invalid" xml:space="preserve">
+				<source>"{0}" is not an IP address or a network. Examples: 203.0.113.7, 203.0.113.0/24, 2001:db8::/48.</source>
+				<target>„{0}” nie jest adresem IP ani siecią. Przykłady: 203.0.113.7, 203.0.113.0/24, 2001:db8::/48.</target>
+			</trans-unit>
+			<trans-unit id="problem.tooWide" xml:space="preserve">
+				<source>{0} is too wide a network. The widest that can be added is /8 for IPv4 and /16 for IPv6.</source>
+				<target>{0} to zbyt szeroka sieć. Najszersza, jaką można dodać, to /8 dla IPv4 i /16 dla IPv6.</target>
+			</trans-unit>
+			<trans-unit id="problem.own" xml:space="preserve">
+				<source>{0} covers the address you are using right now. Blocking it would lock you out, so it was not added.</source>
+				<target>{0} obejmuje adres, z którego właśnie korzystasz. Blokada odcięłaby Cię od panelu, więc wpis nie został dodany.</target>
+			</trans-unit>
+			<trans-unit id="problem.duplicate" xml:space="preserve">
+				<source>{0} is already on that list.</source>
+				<target>{0} jest już na tej liście.</target>
+			</trans-unit>
+			<trans-unit id="flash.blocked" xml:space="preserve">
+				<source>{0} is blocked.</source>
+				<target>Zablokowano {0}.</target>
+			</trans-unit>
+			<trans-unit id="flash.allowed" xml:space="preserve">
+				<source>{0} is always let through from now on.</source>
+				<target>Od teraz {0} jest zawsze przepuszczany.</target>
+			</trans-unit>
+			<trans-unit id="flash.removed.block" xml:space="preserve">
+				<source>{0} is no longer blocked.</source>
+				<target>{0} nie jest już blokowany.</target>
+			</trans-unit>
+			<trans-unit id="flash.removed.allow" xml:space="preserve">
+				<source>{0} is no longer on the allowed list.</source>
+				<target>{0} nie jest już na liście dozwolonych.</target>
+			</trans-unit>
+			<trans-unit id="flash.gone" xml:space="preserve">
+				<source>That line was already gone.</source>
+				<target>Tego wpisu już nie było.</target>
+			</trans-unit>
+			<trans-unit id="flash.forgotten" xml:space="preserve">
+				<source>The failed sign-ins of {0} are forgotten.</source>
+				<target>Nieudane logowania z {0} zostały zapomniane.</target>
+			</trans-unit>
+			<trans-unit id="refusal.title" xml:space="preserve">
+				<source>Access blocked</source>
+				<target>Dostęp zablokowany</target>
+			</trans-unit>
+			<trans-unit id="refusal.temporary" xml:space="preserve">
+				<source>Too many failed sign-in attempts from your network. Try again in {0} min.</source>
+				<target>Zbyt wiele nieudanych prób logowania z Twojej sieci. Spróbuj ponownie za {0} min.</target>
+			</trans-unit>
+			<trans-unit id="refusal.permanent" xml:space="preserve">
+				<source>Access from your address has been blocked.</source>
+				<target>Dostęp z Twojego adresu został zablokowany.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

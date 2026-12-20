@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file original="" product-name="Calmfox.IpBlocklist" source-language="en" datatype="plaintext">
+		<body>
+			<trans-unit id="index.title" xml:space="preserve">
+				<source>IP blocklist</source>
+			</trans-unit>
+			<trans-unit id="index.lead" xml:space="preserve">
+				<source>Addresses and networks that are refused, and the ones that are always let through. An address is blocked by hand here, or by the site itself after too many failed sign-ins. A block set by the site ends on its own.</source>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic" xml:space="preserve">
+				<source>Automatic blocking</source>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic.on" xml:space="preserve">
+				<source>{0} failed sign-ins within {1} min block an address.</source>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic.steps" xml:space="preserve">
+				<source>Length of the block, longer each time: {0}.</source>
+			</trans-unit>
+			<trans-unit id="index.fact.automatic.off" xml:space="preserve">
+				<source>Off. Failed sign-ins are listed, and blocking is by hand.</source>
+			</trans-unit>
+			<trans-unit id="index.fact.scope" xml:space="preserve">
+				<source>An automatic block covers</source>
+			</trans-unit>
+			<trans-unit id="index.fact.own" xml:space="preserve">
+				<source>Your address, as the site sees it</source>
+			</trans-unit>
+			<trans-unit id="index.fact.own.unknown" xml:space="preserve">
+				<source>Unknown</source>
+			</trans-unit>
+			<trans-unit id="index.fact.own.hint" xml:space="preserve">
+				<source>Compare it with your real public address. If they differ, the site does not tell its visitors apart.</source>
+			</trans-unit>
+			<trans-unit id="index.disabled" xml:space="preserve">
+				<source>The blocklist is switched off in the settings (Calmfox.IpBlocklist.enabled). Nothing is blocked and no sign-in is counted until it is switched back on.</source>
+			</trans-unit>
+			<trans-unit id="index.internal" xml:space="preserve">
+				<source>The site sees you under {0}, which is a private address. There is most likely a proxy or a load balancer in front of the site that Flow has not been told about (Neos.Flow.http.trustedProxies), so every visitor arrives from the same address.</source>
+			</trans-unit>
+			<trans-unit id="index.internal.skipped" xml:space="preserve">
+				<source>Private addresses are not blocked automatically, so nobody is locked out by this, but nobody is stopped either.</source>
+			</trans-unit>
+			<trans-unit id="add.title" xml:space="preserve">
+				<source>Add an address</source>
+			</trans-unit>
+			<trans-unit id="add.lead" xml:space="preserve">
+				<source>One address, or a network in CIDR notation. An allowed address is never blocked: not by the site after failed sign-ins and not by a wider block added later. Your office address is a good candidate.</source>
+			</trans-unit>
+			<trans-unit id="add.address" xml:space="preserve">
+				<source>Address or network</source>
+			</trans-unit>
+			<trans-unit id="add.kind" xml:space="preserve">
+				<source>What to do</source>
+			</trans-unit>
+			<trans-unit id="add.scope" xml:space="preserve">
+				<source>A block covers</source>
+			</trans-unit>
+			<trans-unit id="add.duration" xml:space="preserve">
+				<source>For how long</source>
+			</trans-unit>
+			<trans-unit id="add.note" xml:space="preserve">
+				<source>Note</source>
+			</trans-unit>
+			<trans-unit id="add.submit" xml:space="preserve">
+				<source>Add</source>
+			</trans-unit>
+			<trans-unit id="kind.block" xml:space="preserve">
+				<source>Block</source>
+			</trans-unit>
+			<trans-unit id="kind.allow" xml:space="preserve">
+				<source>Always allow</source>
+			</trans-unit>
+			<trans-unit id="scope.site" xml:space="preserve">
+				<source>The whole site</source>
+			</trans-unit>
+			<trans-unit id="scope.login" xml:space="preserve">
+				<source>Signing in and the backend only</source>
+			</trans-unit>
+			<trans-unit id="scope.short.site" xml:space="preserve">
+				<source>Whole site</source>
+			</trans-unit>
+			<trans-unit id="scope.short.login" xml:space="preserve">
+				<source>Sign-in and backend</source>
+			</trans-unit>
+			<trans-unit id="duration.forever" xml:space="preserve">
+				<source>No end date</source>
+			</trans-unit>
+			<trans-unit id="duration.days" xml:space="preserve">
+				<source>{0} days</source>
+			</trans-unit>
+			<trans-unit id="duration.hours" xml:space="preserve">
+				<source>{0} h</source>
+			</trans-unit>
+			<trans-unit id="duration.minutes" xml:space="preserve">
+				<source>{0} min</source>
+			</trans-unit>
+			<trans-unit id="list.title" xml:space="preserve">
+				<source>The list</source>
+			</trans-unit>
+			<trans-unit id="view.blocked" xml:space="preserve">
+				<source>Blocked</source>
+			</trans-unit>
+			<trans-unit id="view.allowed" xml:space="preserve">
+				<source>Allowed</source>
+			</trans-unit>
+			<trans-unit id="view.attempts" xml:space="preserve">
+				<source>Failed sign-ins</source>
+			</trans-unit>
+			<trans-unit id="view.history" xml:space="preserve">
+				<source>Ended</source>
+			</trans-unit>
+			<trans-unit id="empty.blocked" xml:space="preserve">
+				<source>No address is blocked at the moment.</source>
+			</trans-unit>
+			<trans-unit id="empty.allowed" xml:space="preserve">
+				<source>No address is on the allowed list.</source>
+			</trans-unit>
+			<trans-unit id="empty.attempts" xml:space="preserve">
+				<source>No failed sign-ins on record.</source>
+			</trans-unit>
+			<trans-unit id="empty.history" xml:space="preserve">
+				<source>No block has ended recently.</source>
+			</trans-unit>
+			<trans-unit id="allowed.lead" xml:space="preserve">
+				<source>These addresses are always let through, whatever else the list says.</source>
+			</trans-unit>
+			<trans-unit id="history.lead" xml:space="preserve">
+				<source>Blocks that have ended. They are kept for {0} days, because an address that is blocked again within that time is blocked for longer.</source>
+			</trans-unit>
+			<trans-unit id="attempts.lead" xml:space="preserve">
+				<source>Where wrong passwords come from, the most recent first. The user name that was tried is kept, the password never. Entries are deleted after {0} days.</source>
+			</trans-unit>
+			<trans-unit id="attempts.column.address" xml:space="preserve">
+				<source>Address</source>
+			</trans-unit>
+			<trans-unit id="attempts.column.recent" xml:space="preserve">
+				<source>Last {0} min</source>
+			</trans-unit>
+			<trans-unit id="attempts.column.total" xml:space="preserve">
+				<source>In all</source>
+			</trans-unit>
+			<trans-unit id="attempts.column.usernames" xml:space="preserve">
+				<source>User names tried</source>
+			</trans-unit>
+			<trans-unit id="attempts.column.latest" xml:space="preserve">
+				<source>Latest</source>
+			</trans-unit>
+			<trans-unit id="attempts.column.state" xml:space="preserve">
+				<source>Now</source>
+			</trans-unit>
+			<trans-unit id="attempts.block" xml:space="preserve">
+				<source>Block for 24 h</source>
+			</trans-unit>
+			<trans-unit id="attempts.forget" xml:space="preserve">
+				<source>Forget</source>
+			</trans-unit>
+			<trans-unit id="attempts.forget.hint" xml:space="preserve">
+				<source>Deletes the failed sign-ins counted against this address, so that it starts from nothing.</source>
+			</trans-unit>
+			<trans-unit id="state.blocked" xml:space="preserve">
+				<source>Blocked</source>
+			</trans-unit>
+			<trans-unit id="state.allowed" xml:space="preserve">
+				<source>Allowed</source>
+			</trans-unit>
+			<trans-unit id="state.none" xml:space="preserve">
+				<source>Not blocked</source>
+			</trans-unit>
+			<trans-unit id="entry.column.address" xml:space="preserve">
+				<source>Address or network</source>
+			</trans-unit>
+			<trans-unit id="entry.column.source" xml:space="preserve">
+				<source>Added</source>
+			</trans-unit>
+			<trans-unit id="entry.column.scope" xml:space="preserve">
+				<source>Covers</source>
+			</trans-unit>
+			<trans-unit id="entry.column.note" xml:space="preserve">
+				<source>Note</source>
+			</trans-unit>
+			<trans-unit id="entry.column.since" xml:space="preserve">
+				<source>Since</source>
+			</trans-unit>
+			<trans-unit id="entry.column.until" xml:space="preserve">
+				<source>Until</source>
+			</trans-unit>
+			<trans-unit id="source.automatic" xml:space="preserve">
+				<source>Automatically</source>
+			</trans-unit>
+			<trans-unit id="source.manual" xml:space="preserve">
+				<source>By hand</source>
+			</trans-unit>
+			<trans-unit id="entry.permanent" xml:space="preserve">
+				<source>No end date</source>
+			</trans-unit>
+			<trans-unit id="entry.unblock" xml:space="preserve">
+				<source>Unblock</source>
+			</trans-unit>
+			<trans-unit id="entry.remove" xml:space="preserve">
+				<source>Remove</source>
+			</trans-unit>
+			<trans-unit id="entry.remove.confirm.block" xml:space="preserve">
+				<source>Take this line off the list? An address that is still blocked will be let through again, and its failed sign-ins are forgotten.</source>
+			</trans-unit>
+			<trans-unit id="entry.remove.confirm.allow" xml:space="preserve">
+				<source>Take this address off the allowed list? It can be blocked again like any other.</source>
+			</trans-unit>
+			<trans-unit id="entry.note.automatic" xml:space="preserve">
+				<source>Failed sign-ins: {0}</source>
+			</trans-unit>
+			<trans-unit id="problem.invalid" xml:space="preserve">
+				<source>"{0}" is not an IP address or a network. Examples: 203.0.113.7, 203.0.113.0/24, 2001:db8::/48.</source>
+			</trans-unit>
+			<trans-unit id="problem.tooWide" xml:space="preserve">
+				<source>{0} is too wide a network. The widest that can be added is /8 for IPv4 and /16 for IPv6.</source>
+			</trans-unit>
+			<trans-unit id="problem.own" xml:space="preserve">
+				<source>{0} covers the address you are using right now. Blocking it would lock you out, so it was not added.</source>
+			</trans-unit>
+			<trans-unit id="problem.duplicate" xml:space="preserve">
+				<source>{0} is already on that list.</source>
+			</trans-unit>
+			<trans-unit id="flash.blocked" xml:space="preserve">
+				<source>{0} is blocked.</source>
+			</trans-unit>
+			<trans-unit id="flash.allowed" xml:space="preserve">
+				<source>{0} is always let through from now on.</source>
+			</trans-unit>
+			<trans-unit id="flash.removed.block" xml:space="preserve">
+				<source>{0} is no longer blocked.</source>
+			</trans-unit>
+			<trans-unit id="flash.removed.allow" xml:space="preserve">
+				<source>{0} is no longer on the allowed list.</source>
+			</trans-unit>
+			<trans-unit id="flash.gone" xml:space="preserve">
+				<source>That line was already gone.</source>
+			</trans-unit>
+			<trans-unit id="flash.forgotten" xml:space="preserve">
+				<source>The failed sign-ins of {0} are forgotten.</source>
+			</trans-unit>
+			<trans-unit id="refusal.title" xml:space="preserve">
+				<source>Access blocked</source>
+			</trans-unit>
+			<trans-unit id="refusal.temporary" xml:space="preserve">
+				<source>Too many failed sign-in attempts from your network. Try again in {0} min.</source>
+			</trans-unit>
+			<trans-unit id="refusal.permanent" xml:space="preserve">
+				<source>Access from your address has been blocked.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

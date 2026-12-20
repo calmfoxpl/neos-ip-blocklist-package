@@ -1,0 +1,42 @@
+{
+    "name": "calmfox/neos-ip-blocklist-package",
+    "type": "neos-package",
+    "description": "An IP blocklist for Neos CMS: addresses and networks blocked by hand in the backend, and automatically after repeated failed sign-ins, with an allowlist and blocks that end on their own.",
+    "keywords": ["neos", "flow", "security", "ip", "blocklist", "blacklist", "brute-force", "login", "ban"],
+    "homepage": "https://github.com/calmfoxpl/neos-ip-blocklist-package",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Calmfox",
+            "email": "kontakt@calmfox.pl",
+            "homepage": "https://calmfox.pl"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "ext-filter": "*",
+        "ext-mbstring": "*",
+        "neos/flow": "^8.3 || ^9.0",
+        "neos/neos": "^8.3 || ^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Calmfox\\IpBlocklist\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Calmfox\\IpBlocklist\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "neos": {
+            "package-key": "Calmfox.IpBlocklist"
+        }
+    },
+    "support": {
+        "issues": "https://github.com/calmfoxpl/neos-ip-blocklist-package/issues",
+        "source": "https://github.com/calmfoxpl/neos-ip-blocklist-package",
+        "security": "https://github.com/calmfoxpl/neos-ip-blocklist-package/security/policy"
+    }
+}

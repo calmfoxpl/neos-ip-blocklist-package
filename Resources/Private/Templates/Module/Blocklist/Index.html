@@ -1,0 +1,222 @@
+<f:layout name="BackendSubModule" />
+
+<f:section name="content">
+<link rel="stylesheet" href="{moduleStylesheetUri}" />
+<div class="cfip-module">
+
+	<section class="cfip-panel">
+		<header class="cfip-panel-header">
+			<span class="cfip-panel-icon cfip-panel-icon--accent"><f:render partial="Icon/Ban" /></span>
+			<h2><f:translate id="index.title" package="Calmfox.IpBlocklist" /></h2>
+		</header>
+		<p class="cfip-panel-text"><f:translate id="index.lead" package="Calmfox.IpBlocklist" /></p>
+
+		<dl class="cfip-facts">
+			<div class="cfip-fact">
+				<dt><f:translate id="index.fact.automatic" package="Calmfox.IpBlocklist" /></dt>
+				<dd>
+					<f:if condition="{automatic}">
+						<f:then>
+							<f:translate id="index.fact.automatic.on" package="Calmfox.IpBlocklist" arguments="{0: attempts, 1: windowMinutes}" />
+							<span class="cfip-muted"><f:translate id="index.fact.automatic.steps" package="Calmfox.IpBlocklist" arguments="{0: banSteps}" /></span>
+						</f:then>
+						<f:else><f:translate id="index.fact.automatic.off" package="Calmfox.IpBlocklist" /></f:else>
+					</f:if>
+				</dd>
+			</div>
+			<div class="cfip-fact">
+				<dt><f:translate id="index.fact.scope" package="Calmfox.IpBlocklist" /></dt>
+				<dd><f:translate id="scope.{automaticScope}" package="Calmfox.IpBlocklist" /></dd>
+			</div>
+			<div class="cfip-fact">
+				<dt><f:translate id="index.fact.own" package="Calmfox.IpBlocklist" /></dt>
+				<dd>
+					<f:if condition="{ownAddress}">
+						<f:then><span class="cfip-mono">{ownAddress}</span></f:then>
+						<f:else><f:translate id="index.fact.own.unknown" package="Calmfox.IpBlocklist" /></f:else>
+					</f:if>
+					<span class="cfip-muted"><f:translate id="index.fact.own.hint" package="Calmfox.IpBlocklist" /></span>
+				</dd>
+			</div>
+		</dl>
+
+		<f:if condition="{enabled}">
+			<f:else><p class="cfip-warning"><f:translate id="index.disabled" package="Calmfox.IpBlocklist" /></p></f:else>
+		</f:if>
+		<f:if condition="{ownIsInternal}">
+			<p class="cfip-warning">
+				<f:translate id="index.internal" package="Calmfox.IpBlocklist" arguments="{0: ownAddress}" />
+				<f:if condition="{skipsInternal}"> <f:translate id="index.internal.skipped" package="Calmfox.IpBlocklist" /></f:if>
+			</p>
+		</f:if>
+	</section>
+
+	<f:if condition="{mayManage}">
+		<section class="cfip-panel">
+			<header class="cfip-panel-header">
+				<span class="cfip-panel-icon"><f:render partial="Icon/Plus" /></span>
+				<h2><f:translate id="add.title" package="Calmfox.IpBlocklist" /></h2>
+			</header>
+			<p class="cfip-panel-text"><f:translate id="add.lead" package="Calmfox.IpBlocklist" /></p>
+
+			<f:form action="add" class="cfip-filter">
+				<label class="cfip-filter-field cfip-filter-field--grow">
+					<span><f:translate id="add.address" package="Calmfox.IpBlocklist" /></span>
+					<f:form.textfield name="address" required="true" placeholder="203.0.113.7, 203.0.113.0/24, 2001:db8::/48" additionalAttributes="{autocomplete: 'off', spellcheck: 'false'}" />
+				</label>
+				<label class="cfip-filter-field">
+					<span><f:translate id="add.kind" package="Calmfox.IpBlocklist" /></span>
+					<f:form.select name="kind" options="{kinds}" />
+				</label>
+				<label class="cfip-filter-field">
+					<span><f:translate id="add.scope" package="Calmfox.IpBlocklist" /></span>
+					<f:form.select name="scope" options="{scopes}" />
+				</label>
+				<label class="cfip-filter-field">
+					<span><f:translate id="add.duration" package="Calmfox.IpBlocklist" /></span>
+					<f:form.select name="minutes" options="{durations}" value="0" />
+				</label>
+				<label class="cfip-filter-field cfip-filter-field--grow">
+					<span><f:translate id="add.note" package="Calmfox.IpBlocklist" /></span>
+					<f:form.textfield name="note" additionalAttributes="{maxlength: '255'}" />
+				</label>
+				<button type="submit" class="cfip-button cfip-button--primary"><f:translate id="add.submit" package="Calmfox.IpBlocklist" /></button>
+			</f:form>
+		</section>
+	</f:if>
+
+	<section class="cfip-panel">
+		<header class="cfip-panel-header">
+			<span class="cfip-panel-icon"><f:render partial="Icon/List" /></span>
+			<h2><f:translate id="list.title" package="Calmfox.IpBlocklist" /></h2>
+		</header>
+
+		<div class="cfip-tabs" role="tablist">
+			<f:for each="{tabs}" as="tab">
+				<f:link.action action="index" arguments="{view: tab.name}" class="cfip-tab {f:if(condition: tab.active, then: 'cfip-tab--active')}"><f:translate id="view.{tab.name}" package="Calmfox.IpBlocklist" /> <span class="cfip-count">{tab.count}</span></f:link.action>
+			</f:for>
+		</div>
+
+		<f:if condition="{view} == 'attempts'">
+			<f:then>
+				<p class="cfip-panel-text cfip-panel-text--flat"><f:translate id="attempts.lead" package="Calmfox.IpBlocklist" arguments="{0: keepDays}" /></p>
+				<f:if condition="{sources}">
+					<f:then>
+						<div class="cfip-table-wrap">
+							<table class="cfip-table">
+								<thead>
+									<tr>
+										<th><f:translate id="attempts.column.address" package="Calmfox.IpBlocklist" /></th>
+										<th class="cfip-num"><f:translate id="attempts.column.recent" package="Calmfox.IpBlocklist" arguments="{0: windowMinutes}" /></th>
+										<th class="cfip-num"><f:translate id="attempts.column.total" package="Calmfox.IpBlocklist" /></th>
+										<th><f:translate id="attempts.column.usernames" package="Calmfox.IpBlocklist" /></th>
+										<th><f:translate id="attempts.column.latest" package="Calmfox.IpBlocklist" /></th>
+										<th><f:translate id="attempts.column.state" package="Calmfox.IpBlocklist" /></th>
+										<f:if condition="{mayManage}"><th class="cfip-actions"><span class="neos-hide">&nbsp;</span></th></f:if>
+									</tr>
+								</thead>
+								<tbody>
+									<f:for each="{sources}" as="source">
+										<tr>
+											<td class="cfip-mono">{source.subject}</td>
+											<td class="cfip-num"><f:if condition="{source.recent}"><f:then><span class="cfip-badge">{source.recent}</span></f:then><f:else><span class="cfip-muted">0</span></f:else></f:if></td>
+											<td class="cfip-num">{source.total}</td>
+											<td><f:if condition="{source.names}"><f:then>{source.names}</f:then><f:else><span class="cfip-muted">&ndash;</span></f:else></f:if></td>
+											<td><f:format.date date="{source.latest}" format="Y-m-d H:i" /></td>
+											<td>
+												<f:if condition="{source.state} == 'blocked'"><span class="cfip-pill cfip-pill--bad"><f:translate id="state.blocked" package="Calmfox.IpBlocklist" /></span></f:if>
+												<f:if condition="{source.state} == 'allowed'"><span class="cfip-pill cfip-pill--ok"><f:translate id="state.allowed" package="Calmfox.IpBlocklist" /></span></f:if>
+												<f:if condition="{source.state} == 'none'"><span class="cfip-muted"><f:translate id="state.none" package="Calmfox.IpBlocklist" /></span></f:if>
+											</td>
+											<f:if condition="{mayManage}">
+												<td class="cfip-actions">
+													<f:if condition="{source.state} == 'none'">
+														<f:form action="add" arguments="{address: source.subject, kind: 'block', scope: automaticScope, minutes: 1440, view: 'attempts'}">
+															<button type="submit" class="cfip-action"><f:translate id="attempts.block" package="Calmfox.IpBlocklist" /></button>
+														</f:form>
+													</f:if>
+													<f:form action="forget" arguments="{subject: source.subject}">
+														<button type="submit" class="cfip-action" title="{f:translate(id: 'attempts.forget.hint', package: 'Calmfox.IpBlocklist')}"><f:translate id="attempts.forget" package="Calmfox.IpBlocklist" /></button>
+													</f:form>
+												</td>
+											</f:if>
+										</tr>
+									</f:for>
+								</tbody>
+							</table>
+						</div>
+					</f:then>
+					<f:else>
+						<p class="cfip-empty"><f:translate id="empty.attempts" package="Calmfox.IpBlocklist" /></p>
+					</f:else>
+				</f:if>
+			</f:then>
+			<f:else>
+				<f:if condition="{view} == 'history'">
+					<p class="cfip-panel-text cfip-panel-text--flat"><f:translate id="history.lead" package="Calmfox.IpBlocklist" arguments="{0: memoryDays}" /></p>
+				</f:if>
+				<f:if condition="{view} == 'allowed'">
+					<p class="cfip-panel-text cfip-panel-text--flat"><f:translate id="allowed.lead" package="Calmfox.IpBlocklist" /></p>
+				</f:if>
+				<f:if condition="{entries}">
+					<f:then>
+						<div class="cfip-table-wrap">
+							<table class="cfip-table">
+								<thead>
+									<tr>
+										<th><f:translate id="entry.column.address" package="Calmfox.IpBlocklist" /></th>
+										<th><f:translate id="entry.column.source" package="Calmfox.IpBlocklist" /></th>
+										<f:if condition="{view} != 'allowed'"><th><f:translate id="entry.column.scope" package="Calmfox.IpBlocklist" /></th></f:if>
+										<th><f:translate id="entry.column.note" package="Calmfox.IpBlocklist" /></th>
+										<th><f:translate id="entry.column.since" package="Calmfox.IpBlocklist" /></th>
+										<th><f:translate id="entry.column.until" package="Calmfox.IpBlocklist" /></th>
+										<f:if condition="{mayManage}"><th class="cfip-actions"><span class="neos-hide">&nbsp;</span></th></f:if>
+									</tr>
+								</thead>
+								<tbody>
+									<f:for each="{entries}" as="entry">
+										<tr>
+											<td class="cfip-mono">{entry.network}</td>
+											<td>
+												<f:if condition="{entry.automatic}">
+													<f:then><span class="cfip-pill cfip-pill--auto"><f:translate id="source.automatic" package="Calmfox.IpBlocklist" /></span></f:then>
+													<f:else><span class="cfip-pill cfip-pill--manual"><f:translate id="source.manual" package="Calmfox.IpBlocklist" /></span><f:if condition="{entry.createdBy}"> <span class="cfip-muted">{entry.createdBy}</span></f:if></f:else>
+												</f:if>
+											</td>
+											<f:if condition="{view} != 'allowed'"><td>{entry.scopeLabel}</td></f:if>
+											<td><f:if condition="{entry.text}"><f:then>{entry.text}</f:then><f:else><span class="cfip-muted">&ndash;</span></f:else></f:if></td>
+											<td><f:format.date date="{entry.createdAt}" format="Y-m-d H:i" /></td>
+											<td>
+												<f:if condition="{entry.expiresAt}">
+													<f:then><f:format.date date="{entry.expiresAt}" format="Y-m-d H:i" /></f:then>
+													<f:else><f:translate id="entry.permanent" package="Calmfox.IpBlocklist" /></f:else>
+												</f:if>
+											</td>
+											<f:if condition="{mayManage}">
+												<td class="cfip-actions">
+													<f:form action="remove" arguments="{entry: entry.id, view: view}" data="{confirm: confirmRemove}">
+														<button type="submit" class="cfip-action">
+															<f:if condition="{view} == 'blocked'">
+																<f:then><f:translate id="entry.unblock" package="Calmfox.IpBlocklist" /></f:then>
+																<f:else><f:translate id="entry.remove" package="Calmfox.IpBlocklist" /></f:else>
+															</f:if>
+														</button>
+													</f:form>
+												</td>
+											</f:if>
+										</tr>
+									</f:for>
+								</tbody>
+							</table>
+						</div>
+					</f:then>
+					<f:else>
+						<p class="cfip-empty"><f:translate id="empty.{view}" package="Calmfox.IpBlocklist" /></p>
+					</f:else>
+				</f:if>
+			</f:else>
+		</f:if>
+	</section>
+</div>
+<script src="{moduleScriptUri}"></script>
+</f:section>
