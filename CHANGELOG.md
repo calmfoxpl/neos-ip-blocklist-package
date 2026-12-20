@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-20
+
 ### Changed
 
 - Dates and states in the module's tables stay on one line, and the module is a little wider.
