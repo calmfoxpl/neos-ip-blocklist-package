@@ -20,6 +20,20 @@ An IP blocklist for Neos CMS: addresses and networks blocked by hand in the back
 - **Nothing leaves the server.** No third-party service, no reputation lists. The user name that was tried is stored, the password never, and failed sign-ins are deleted after thirty days.
 - **Translations:** English and Polish, for the module and for the page a blocked visitor sees.
 
+## Screenshots
+
+![The blocklist module](docs/screenshots/blocklist.png)
+
+*Administration → IP blocklist: how automatic blocking is set, the address the site sees you under, the form that adds an address, and what is blocked now.*
+
+![Failed sign-ins](docs/screenshots/failed-sign-ins.png)
+
+*Failed sign-ins by address: how many, which user names were tried, and what the list says about the address now.*
+
+![The page a blocked visitor sees](docs/screenshots/blocked-page.png)
+
+*What a visitor sees after too many wrong passwords. The public pages stay open.*
+
 ## Requirements
 
 | | Version |

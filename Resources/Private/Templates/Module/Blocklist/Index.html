@@ -122,8 +122,8 @@
 											<td class="cfip-num"><f:if condition="{source.recent}"><f:then><span class="cfip-badge">{source.recent}</span></f:then><f:else><span class="cfip-muted">0</span></f:else></f:if></td>
 											<td class="cfip-num">{source.total}</td>
 											<td><f:if condition="{source.names}"><f:then>{source.names}</f:then><f:else><span class="cfip-muted">&ndash;</span></f:else></f:if></td>
-											<td><f:format.date date="{source.latest}" format="Y-m-d H:i" /></td>
-											<td>
+											<td class="cfip-nowrap"><f:format.date date="{source.latest}" format="Y-m-d H:i" /></td>
+											<td class="cfip-nowrap">
 												<f:if condition="{source.state} == 'blocked'"><span class="cfip-pill cfip-pill--bad"><f:translate id="state.blocked" package="Calmfox.IpBlocklist" /></span></f:if>
 												<f:if condition="{source.state} == 'allowed'"><span class="cfip-pill cfip-pill--ok"><f:translate id="state.allowed" package="Calmfox.IpBlocklist" /></span></f:if>
 												<f:if condition="{source.state} == 'none'"><span class="cfip-muted"><f:translate id="state.none" package="Calmfox.IpBlocklist" /></span></f:if>
@@ -185,8 +185,8 @@
 											</td>
 											<f:if condition="{view} != 'allowed'"><td>{entry.scopeLabel}</td></f:if>
 											<td><f:if condition="{entry.text}"><f:then>{entry.text}</f:then><f:else><span class="cfip-muted">&ndash;</span></f:else></f:if></td>
-											<td><f:format.date date="{entry.createdAt}" format="Y-m-d H:i" /></td>
-											<td>
+											<td class="cfip-nowrap"><f:format.date date="{entry.createdAt}" format="Y-m-d H:i" /></td>
+											<td class="cfip-nowrap">
 												<f:if condition="{entry.expiresAt}">
 													<f:then><f:format.date date="{entry.expiresAt}" format="Y-m-d H:i" /></f:then>
 													<f:else><f:translate id="entry.permanent" package="Calmfox.IpBlocklist" /></f:else>

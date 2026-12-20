@@ -20,6 +20,22 @@ Blokada adresów IP dla Neos CMS: adresy i sieci blokowane ręcznie w panelu ora
 - **Nic nie opuszcza serwera.** Żadnych usług zewnętrznych ani list reputacji. Zapisywana jest próbowana nazwa użytkownika, hasło nigdy, a nieudane logowania są usuwane po trzydziestu dniach.
 - **Tłumaczenia:** angielskie i polskie, dla modułu i dla strony, którą widzi zablokowany odwiedzający.
 
+## Zrzuty ekranu
+
+Interfejs jest dostępny po polsku i po angielsku; zrzuty pokazują wersję angielską.
+
+![Moduł blokady adresów IP](docs/screenshots/blocklist.png)
+
+*Administracja → Blokada adresów IP: ustawienia blokowania automatycznego, adres, pod którym strona Cię widzi, formularz dodawania adresu i aktualnie zablokowane adresy.*
+
+![Nieudane logowania](docs/screenshots/failed-sign-ins.png)
+
+*Nieudane logowania według adresu: ile ich było, jakie nazwy użytkownika próbowano i co lista mówi teraz o danym adresie.*
+
+![Strona widoczna dla zablokowanego odwiedzającego](docs/screenshots/blocked-page.png)
+
+*To widzi odwiedzający po zbyt wielu błędnych hasłach. Publiczne strony pozostają otwarte.*
+
 ## Wymagania
 
 | | Wersja |

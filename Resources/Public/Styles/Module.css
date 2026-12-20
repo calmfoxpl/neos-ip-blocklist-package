@@ -8,7 +8,7 @@
  */
 
 .neos .cfip-module {
-    max-width: 64rem;
+    max-width: 72rem;
     color: #fff;
     font-size: 14px;
     line-height: 1.5;
@@ -483,4 +483,10 @@
 
 .neos .cfip-panel-text--flat {
     margin: 0 0 1rem;
+}
+
+/* a date, or a state, stays on one line: broken in two it reads as two values */
+
+.neos .cfip-module table.cfip-table td.cfip-nowrap {
+    white-space: nowrap;
 }
